@@ -12,6 +12,7 @@ env:
     MONGO_PASSWORD: ${{ secrets.MONGO_PASSWORD }}
 jobs:
     unit-testing:
+        name: Unit testing
         strategy:
             martix:
                 nodejs_version: [24,25,26]
@@ -20,8 +21,8 @@ jobs:
                   - nodejs_version: 18
                     operating_system: macos-latest
         runs-on: ${{ matrix.operating_system }}
-        name: Unit testing
-        runs-on: ubuntu-latest
+        
+       
         steps:
         - name: Checkout repo
           uses: actions/checkout@v4
