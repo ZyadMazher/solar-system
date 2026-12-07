@@ -12,6 +12,14 @@ env:
     MONGO_PASSWORD: ${{ secrets.MONGO_PASSWORD }}
 jobs:
     unit-testing:
+        strategy:
+            martix:
+                nodejs_version: [24,25,26]
+                operating_system: [ubuntu-latest , macos-latest]
+                exclude:
+                  - nodejs_version: 18
+                    operating_system: macos-latest
+        runs-on: ${{ matrix.operating_system }}
         name: Unit testing
         runs-on: ubuntu-latest
         steps:
