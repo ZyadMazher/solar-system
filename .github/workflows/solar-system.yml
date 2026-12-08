@@ -102,8 +102,7 @@ jobs:
           uses: docker/build-push-action@v5
           with:
             context: .
-            push: false
-            load: true
+            push: true
             tags: ${{ vars.DOCKERHUB_USERNAME }}/solar-system:test-${{ github.sha }}
 
         - name: Docker image testing
