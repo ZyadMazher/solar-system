@@ -98,7 +98,7 @@ jobs:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_PASSWORD}}
 
-        - name: Build for testing
+        - name: Docker push
           uses: docker/build-push-action@v5
           with:
             context: .
