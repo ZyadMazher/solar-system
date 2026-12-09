@@ -107,12 +107,14 @@ jobs:
             username: ${{ github.repository_owner }}
             password: ${{ secrets.GITHUB_TOKEN }}
 
-        - name: Docker build for testing
+        - name: Container Registry Push
           uses: docker/build-push-action@v6
           with:
             context: .
             push: true
-            tags: ghcr.io/zyadmazher/solar-system:test-${{ github.sha }}
+            tags: |
+              ${{ vars.DOCKERHUB_USERNAME }}/solar-system:${{ github.sha }}
+              ghcr.io/zyadmazher/solar-system:${{ github.sha }}
 
         - name: Docker image testing
           run: |
@@ -129,6 +131,9 @@ jobs:
 
             echo Testing image URL using wget
             wget -q -O - 127.0.0.1:3000/live | grep live
+
+     
+
      
             
 
