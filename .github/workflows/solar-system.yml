@@ -85,6 +85,8 @@ jobs:
               retention-days: 5
     
     docker:
+      permissions:     
+        packages: write  
       name: Containerization
       needs: [unit-testing, code-coverage]
       runs-on: ubuntu-latest
@@ -98,12 +100,19 @@ jobs:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_PASSWORD}}
 
-        - name: Docker push
-          uses: docker/build-push-action@v5
+        - name: GHCR login
+          uses: docker/login-action@v3
+          with:
+            registry: ghcr.io
+            username: ${{ github.repository_owner }}
+            password: ${{ secrets.GITHUB_TOKEN }}
+
+        - name: Docker build for testing
+          uses: docker/build-push-action@v6
           with:
             context: .
             push: true
-            tags: ${{ vars.DOCKERHUB_USERNAME }}/solar-system:test-${{ github.sha }}
+            tags: ${{ github.repository_owner }}/solar-system:test-${{ github.sha }}
 
         - name: Docker image testing
           run: |
