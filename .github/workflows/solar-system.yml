@@ -112,7 +112,7 @@ jobs:
           with:
             context: .
             push: true
-            tags: ${{ github.repository_owner }}/solar-system:test-${{ github.sha }}
+            tags: ghcr.io/zyadmazher/solar-system:test-${{ github.sha }}
 
         - name: Docker image testing
           run: |
@@ -122,7 +122,7 @@ jobs:
               -e MONGO_URI="${{ env.MONGO_URI }}" \
               -e MONGO_USERNAME="${{ env.MONGO_USERNAME }}" \
               -e MONGO_PASSWORD="${{ env.MONGO_PASSWORD }}" \
-              ${{ github.repository_owner }}/solar-system:test-${{ github.sha }}
+              ghcr.io/zyadmazher/solar-system:test-${{ github.sha }}
 
             sleep 5
             docker logs solar-system-app
