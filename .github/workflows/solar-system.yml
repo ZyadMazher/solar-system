@@ -122,7 +122,7 @@ jobs:
               -e MONGO_URI="${{ env.MONGO_URI }}" \
               -e MONGO_USERNAME="${{ env.MONGO_USERNAME }}" \
               -e MONGO_PASSWORD="${{ env.MONGO_PASSWORD }}" \
-              ${{ vars.DOCKERHUB_USERNAME }}/solar-system:test-${{ github.sha }}
+              ${{ github.repository_owner }}/solar-system:test-${{ github.sha }}
 
             sleep 5
             docker logs solar-system-app
